@@ -8,3 +8,10 @@ export function capitalize(text) {
 export function squish(text) {
   return String(text).replace(/\s+/g, " ").trim();
 }
+
+/** Cut text to at most max characters, ending a cut string with "…". */
+export function truncate(text, max) {
+  if (text.length <= max) return text;
+  if (max <= 0) return "";
+  return text.slice(0, max - 1) + "…";
+}
